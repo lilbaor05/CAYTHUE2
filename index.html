@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PitrelimexBoost - Dịch Vụ Cày Thuê Valorant</title>
+    <meta name="description" content="Dịch vụ cày thuê Valorant uy tín, an toàn, tốc độ nhanh. Leo rank từ Sắt đến Radiant với đội ngũ booster chuyên nghiệp.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom Animations */
+        @keyframes kenburns {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(-2%, -2%); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        @keyframes shooting-star {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-45deg);
+                opacity: 1;
+            }
+            70% { opacity: 1; }
+            100% {
+                transform: translateX(500px) translateY(300px) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(1.1); }
+        }
+        
+        @keyframes float-particle {
+            0% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-30px) translateX(20px); }
+            50% { transform: translateY(-10px) translateX(-20px); }
+            75% { transform: translateY(-40px) translateX(10px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 70, 85, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 70, 85, 0.6); }
+        }
+        
+        @keyframes float-up {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes slide-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes border-glow {
+            0%, 100% { border-color: rgba(255, 70, 85, 0.3); }
+            50% { border-color: rgba(255, 70, 85, 0.8); }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-kenburns { animation: kenburns 25s ease-in-out infinite alternate; }
+        .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+        .animate-shooting-star { animation: shooting-star 2s ease-out infinite; }
+        .animate-pulse-slow { animation: pulse-slow 8s ease-in-out infinite; }
+        .animate-float-particle { animation: float-particle 15s ease-in-out infinite; }
+        .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+        .animate-float-up { animation: float-up 4s ease-in-out infinite; }
+        .animate-slide-in-up { animation: slide-in-up 0.6s ease-out forwards; }
+        .animate-border-glow { animation: border-glow 2s ease-in-out infinite; }
+        .animate-spin { animation: spin 1s linear infinite; }
+        .animate-pulse { animation: pulse-slow 2s ease-in-out infinite; }
+        
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(31, 43, 53, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(255, 70, 85, 0.5), 0 0 20px rgba(255, 70, 85, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 70, 85, 0.2);
+        }
+        
+        /* Selection */
+        ::selection {
+            background: #ff4655;
+            color: white;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0e13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff4655;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2b3d;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#0a0e13] text-white overflow-x-hidden">
+    
+    <!-- Stars Background Container -->
+    <div id="stars-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+    
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-effect border border-[#ff4655] p-8 rounded-lg max-w-md w-full relative shadow-2xl animate-slide-in-up animate-border-glow">
+            <button onclick="toggleContactModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition hover:rotate-90 duration-300">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h3 class="text-2xl font-bold uppercase text-center mb-6">Liên Hệ <span class="text-[#ff4655] neon-text">Pitrelimex</span></h3>
+            <div class="space-y-4">
+                <!-- Facebook Profile -->
+                <a href="https://www.facebook.com/gia.bao.965506" target="_blank" class="flex items-center gap-4 bg-gradient-to-r from-[#3b5998] to-[#2d4373] p-4 rounded hover:scale-105 transition-all duration-300 group">
+                    <div class="bg-white p-2 rounded-full text-[#3b5998] group-hover:rotate-12 transition-transform">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold uppercase">Facebook</div>
+                        <div class="text-sm text-blue-100">Chat trực tiếp với Admin</div>
+                    </div>
+                </a>
+                <!-- Messenger -->
+                <a href="https://m.me/gia.bao.965506" target="_blank" class="flex items-center gap-4 bg-gradient-to-r from-[#0084ff] to-[#0066cc] p-4 rounded hover:scale-105 transition-all duration-300 group">
+                    <div class="bg-white p-2 rounded-full text-[#0084ff] group-hover:rotate-12 transition-transform">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold uppercase">Messenger</div>
+                        <div class="text-sm text-blue-100">Hỗ trợ trực tuyến 24/7</div>
+                    </div>
+                </a>
+                <!-- Zalo (Optional - you can add your Zalo link) -->
+                <a href="https://www.facebook.com/gia.bao.965506" target="_blank" class="flex items-center gap-4 bg-gradient-to-r from-[#0068ff] to-[#0052cc] p-4 rounded hover:scale-105 transition-all duration-300 group">
+                    <div class="bg-white p-2 rounded-full text-[#0068ff] group-hover:rotate-12 transition-transform">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold uppercase">Liên hệ khác</div>
+                        <div class="text-sm text-blue-100">Inbox Facebook để biết thêm</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 glass-effect border-b border-gray-700/50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-2 group cursor-pointer">
+                <div class="bg-[#ff4655] p-1.5 rounded transform -skew-x-12 group-hover:animate-glow-pulse transition-all">
+                    <i data-lucide="zap" class="w-6 h-6 text-white transform skew-x-12"></i>
+                </div>
+                <span class="text-xl md:text-2xl font-bold tracking-tighter uppercase">Pitrelimex<span class="text-[#ff4655] neon-text">Boost</span></span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 font-semibold uppercase tracking-widest text-sm">
+                <a href="#home" class="hover:text-[#ff4655] transition relative group">
+                    Trang Chủ
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#ff4655] group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#calculator" class="hover:text-[#ff4655] transition relative group">
+                    Bảng Giá
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#ff4655] group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#reviews" class="hover:text-[#ff4655] transition relative group">
+                    Đánh Giá
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#ff4655] group-hover:w-full transition-all duration-300"></span>
+                </a>
+            </nav>
+            
+            <button onclick="toggleContactModal()" class="hidden md:block bg-gradient-to-r from-[#ff4655] to-[#ff2b3d] hover:from-[#ff2b3d] hover:to-[#ff4655] text-white px-6 py-2 font-bold uppercase tracking-wider text-sm transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,70,85,0.5)] rounded">
+                Thuê Ngay
+            </button>
+            
+            <button id="menu-toggle" class="md:hidden text-white" onclick="toggleMenu()">
+                <i data-lucide="menu" class="w-7 h-7" id="menu-icon"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden glass-effect border-t border-gray-700 p-4 absolute w-full hidden animate-slide-in-up">
+            <nav class="flex flex-col space-y-4 font-semibold uppercase text-center">
+                <a href="#home" onclick="toggleMenu()" class="py-2 hover:text-[#ff4655]">Trang Chủ</a>
+                <a href="#calculator" onclick="toggleMenu()" class="py-2 hover:text-[#ff4655]">Bảng Giá</a>
+                <a href="#reviews" onclick="toggleMenu()" class="py-2 hover:text-[#ff4655]">Đánh Giá</a>
+                <button onclick="toggleMenu(); toggleContactModal();" class="bg-gradient-to-r from-[#ff4655] to-[#ff2b3d] w-full py-3 mt-2 font-bold uppercase rounded">
+                    Liên hệ Ngay
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-[600px] md:h-[700px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="w-full h-full bg-cover bg-center animate-kenburns" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0a0e13]/70 via-[#0a0e13]/80 to-[#0a0e13]"></div>
+        </div>
+        <div class="container mx-auto relative z-10 text-center px-4 pt-20">
+            <div class="animate-slide-in-up">
+                <h1 class="text-4xl md:text-7xl font-extrabold uppercase tracking-tighter mb-6 leading-tight drop-shadow-2xl">
+                    Bứt Phá Giới Hạn <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff4655] via-[#ff6b6b] to-[#ff4655] animate-gradient neon-text">Chạm Đỉnh Radiant</span>
+                </h1>
+                <p class="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 drop-shadow-md font-medium">
+                    Đừng để "Elo Hell" cản bước bạn. Trải nghiệm dịch vụ nâng hạng đẳng cấp, an toàn tuyệt đối và tốc độ không tưởng cùng Pitrelimex.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <button onclick="toggleContactModal()" class="bg-gradient-to-r from-[#ff4655] to-[#ff2b3d] hover:from-[#ff2b3d] hover:to-[#ff4655] text-white px-8 py-4 font-bold uppercase tracking-widest transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(255,70,85,0.4)] hover:shadow-[0_0_50px_rgba(255,70,85,0.6)] rounded animate-float-up">
+                        <i data-lucide="zap" class="w-5 h-5 animate-pulse"></i> Thuê Ngay
+                    </button>
+                    <a href="#calculator" class="border border-white/50 hover:bg-white/10 hover:border-[#ff4655] text-white px-8 py-4 font-bold uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm rounded">
+                        Xem Bảng Giá
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="border-y border-white/10 glass-effect relative z-20">
+        <div class="container mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="flex flex-col items-center group hover:-translate-y-2 transition duration-300 cursor-pointer">
+                <div class="p-3 rounded-full bg-[#ff4655]/20 mb-2 group-hover:bg-[#ff4655]/40 transition-all group-hover:shadow-[0_0_20px_rgba(255,70,85,0.5)]">
+                    <i data-lucide="shield" class="w-10 h-10 text-[#ff4655] group-hover:scale-110 transition"></i>
+                </div>
+                <h3 class="text-xl font-bold uppercase">An Toàn Tuyệt Đối</h3>
+                <p class="text-gray-400 text-sm mt-1">Bảo vệ thông tin khách hàng</p>
+            </div>
+            <div class="flex flex-col items-center group hover:-translate-y-2 transition duration-300 cursor-pointer">
+                <div class="p-3 rounded-full bg-[#ff4655]/20 mb-2 group-hover:bg-[#ff4655]/40 transition-all group-hover:shadow-[0_0_20px_rgba(255,70,85,0.5)]">
+                    <i data-lucide="clock" class="w-10 h-10 text-[#ff4655] group-hover:scale-110 transition"></i>
+                </div>
+                <h3 class="text-xl font-bold uppercase">Hoàn Thành Nhanh</h3>
+                <p class="text-gray-400 text-sm mt-1">Bắt đầu ngay sau 15 phút</p>
+            </div>
+            <div class="flex flex-col items-center group hover:-translate-y-2 transition duration-300 cursor-pointer">
+                <div class="p-3 rounded-full bg-[#ff4655]/20 mb-2 group-hover:bg-[#ff4655]/40 transition-all group-hover:shadow-[0_0_20px_rgba(255,70,85,0.5)]">
+                    <i data-lucide="star" class="w-10 h-10 text-[#ff4655] group-hover:scale-110 transition"></i>
+                </div>
+                <h3 class="text-xl font-bold uppercase">Booster Top 500</h3>
+                <p class="text-gray-400 text-sm mt-1">Tay to, xử lý tình huống tốt</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Calculator -->
+    <section id="calculator" class="py-20 px-4 relative">
+        <div class="container mx-auto max-w-4xl relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold uppercase mb-4">Tính Giá <span class="text-[#ff4655] neon-text">Dịch Vụ</span></h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-transparent via-[#ff4655] to-transparent mx-auto"></div>
+            </div>
+            <div class="glass-effect p-8 md:p-12 rounded-lg border border-white/10 shadow-2xl relative overflow-hidden card-hover animate-border-glow">
+                <div class="absolute top-0 right-0 p-4 opacity-5 rotate-12">
+                    <i data-lucide="zap" class="w-48 h-48"></i>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+                    <div class="space-y-8">
+                        <!-- Current Rank -->
+                        <div>
+                            <label class="block text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Rank Hiện Tại</label>
+                            <div class="flex gap-2">
+                                <select id="currentRank" onchange="updateCalculator()" class="flex-1 bg-[#0a0e13] border border-gray-600 text-white p-4 rounded focus:border-[#ff4655] focus:outline-none focus:shadow-[0_0_10px_rgba(255,70,85,0.3)] transition appearance-none cursor-pointer">
+                                    <option value="0">Sắt</option>
+                                    <option value="1">Đồng</option>
+                                    <option value="2">Bạc</option>
+                                    <option value="3">Vàng</option>
+                                    <option value="4">Bạch Kim</option>
+                                    <option value="5">Kim Cương</option>
+                                    <option value="6">Ascendant</option>
+                                    <option value="7">Immortal</option>
+                                    <option value="8">Radiant</option>
+                                </select>
+                                <select id="currentDiv" onchange="updateCalculator()" class="w-24 bg-[#0a0e13] border border-gray-600 text-white p-4 rounded focus:border-[#ff4655] focus:outline-none focus:shadow-[0_0_10px_rgba(255,70,85,0.3)] transition appearance-none cursor-pointer text-center">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Arrow -->
+                        <div class="flex justify-center text-gray-500">
+                            <i data-lucide="chevron-right" class="w-8 h-8 rotate-90 md:rotate-0 animate-pulse text-[#ff4655]"></i>
+                        </div>
+                        
+                        <!-- Desired Rank -->
+                        <div>
+                            <label class="block text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Rank Mong Muốn</label>
+                            <div class="flex gap-2">
+                                <select id="desiredRank" onchange="updateCalculator()" class="flex-1 bg-[#0a0e13] border border-gray-600 text-white p-4 rounded focus:border-[#ff4655] focus:outline-none focus:shadow-[0_0_10px_rgba(255,70,85,0.3)] transition appearance-none cursor-pointer">
+                                    <option value="0">Sắt</option>
+                                    <option value="1">Đồng</option>
+                                    <option value="2">Bạc</option>
+                                    <option value="3">Vàng</option>
+                                    <option value="4">Bạch Kim</option>
+                                    <option value="5">Kim Cương</option>
+                                    <option value="6">Ascendant</option>
+                                    <option value="7">Immortal</option>
+                                    <option value="8">Radiant</option>
+                                </select>
+                                <select id="desiredDiv" onchange="updateCalculator()" class="w-24 bg-[#0a0e13] border border-gray-600 text-white p-4 rounded focus:border-[#ff4655] focus:outline-none focus:shadow-[0_0_10px_rgba(255,70,85,0.3)] transition appearance-none cursor-pointer text-center">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Display -->
+                    <div class="flex flex-col justify-center items-center bg-[#0a0e13]/50 p-6 rounded-lg border border-dashed border-[#ff4655]/50 hover:border-[#ff4655] transition-all">
+                        <h3 class="text-xl text-gray-400 uppercase mb-2">Tổng chi phí ước tính</h3>
+                        <div id="totalPrice" class="text-4xl md:text-5xl font-bold text-[#ff4655] mb-2 neon-text animate-pulse">50.000 đ</div>
+                        <p class="text-sm text-gray-500 mb-6 text-center italic">*Giá được tính theo từng bậc nhỏ.</p>
+                        <button onclick="toggleContactModal()" class="w-full bg-white text-[#0a0e13] hover:bg-gray-100 py-4 font-bold uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 rounded hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> Đặt Đơn Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 glass-effect border-t border-gray-700/50 relative z-10">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold uppercase mb-4 flex items-center justify-center gap-3">
+                    <i data-lucide="shield" class="w-8 h-8 text-[#ff4655]"></i> 
+                    Tại sao chọn <span class="text-[#ff4655] neon-text ml-2">Pitrelimex?</span>
+                </h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-transparent via-[#ff4655] to-transparent mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-[#0a0e13]/80 p-8 rounded-lg border border-gray-700 hover:border-[#ff4655] transition-all duration-300 group card-hover">
+                    <div class="bg-[#1f2b35] p-4 w-fit rounded-full text-[#ff4655] mb-6 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(255,70,85,0.5)] transition-all">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold text-xl uppercase mb-3">Tốc độ siêu thanh</h4>
+                    <p class="text-gray-400 leading-relaxed">Đơn hàng được nhận ngay lập tức sau khi thanh toán.</p>
+                </div>
+                <div class="bg-[#0a0e13]/80 p-8 rounded-lg border border-gray-700 hover:border-[#ff4655] transition-all duration-300 group card-hover">
+                    <div class="bg-[#1f2b35] p-4 w-fit rounded-full text-[#ff4655] mb-6 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(255,70,85,0.5)] transition-all">
+                        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold text-xl uppercase mb-3">An toàn tuyệt đối</h4>
+                    <p class="text-gray-400 leading-relaxed">Cam kết bảo mật 100% thông tin tài khoản.</p>
+                </div>
+                <div class="bg-[#0a0e13]/80 p-8 rounded-lg border border-gray-700 hover:border-[#ff4655] transition-all duration-300 group card-hover">
+                    <div class="bg-[#1f2b35] p-4 w-fit rounded-full text-[#ff4655] mb-6 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(255,70,85,0.5)] transition-all">
+                        <i data-lucide="star" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold text-xl uppercase mb-3">Giá cả cạnh tranh</h4>
+                    <p class="text-gray-400 leading-relaxed">Mức giá hợp lý nhất thị trường đi kèm chất lượng dịch vụ VIP.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 px-4 relative z-10 border-t border-gray-800">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold uppercase mb-4 flex items-center justify-center gap-3">
+                    <i data-lucide="star" class="w-8 h-8 text-[#ff4655] animate-pulse"></i> 
+                    Khách Hàng <span class="text-[#ff4655] neon-text ml-2">Nói Gì?</span>
+                </h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-transparent via-[#ff4655] to-transparent mx-auto mb-6"></div>
+                <p class="text-gray-400">Uy tín được khẳng định qua hàng ngàn đơn hàng thành công.</p>
+            </div>
+
+            <!-- Feedback Form -->
+            <div class="mb-16 glass-effect p-8 rounded-lg border border-gray-700 hover:border-[#ff4655]/50 transition-all max-w-2xl mx-auto shadow-lg">
+                <h4 class="text-xl font-bold uppercase mb-6 flex items-center gap-2">
+                    <i data-lucide="send" class="w-5 h-5 text-[#ff4655]"></i> Viết đánh giá của bạn
+                </h4>
+                <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input 
+                            type="text" 
+                            id="feedbackName"
+                            placeholder="Tên của bạn (VD: Tuấn Jett)" 
+                            class="bg-[#0a0e13] border border-gray-600 text-white p-3 rounded focus:border-[#ff4655] focus:outline-none focus:shadow-[0_0_10px_rgba(255,70,85,0.3)] w-full transition-all"
+                            required
+                        />
+                        <select 
+                            id="feedbackRank"
+                            class="bg-[#0a0e13] border border-gray-600 text-white p-3 rounded focus:border-[#ff4655] focus:outline-none focus:shadow-[0_0_10px_rgba(255,70,85,0.3)] w-full transition-all"
+                        >
+                            <option value="Sắt">Sắt</option>
+                            <option value="Đồng">Đồng</option>
+                            <option value="Bạc">Bạc</option>
+                            <option value="Vàng">Vàng</option>
+                            <option value="Bạch Kim">Bạch Kim</option>
+                            <option value="Kim Cương">Kim Cương</option>
+                            <option value="Ascendant">Ascendant</option>
+                            <option value="Immortal">Immortal</option>
+                            <option value="Radiant">Radiant</option>
+                        </select>
+                    </div>
+                    <textarea 
+                        id="feedbackContent"
+                        placeholder="Cảm nhận về dịch vụ..." 
+                        rows="3"
+                        class="bg-[#0a0e13] border border-gray-600 text-white p-3 rounded focus:border-[#ff4655] focus:outline-none focus:shadow-[0_0_10px_rgba(255,70,85,0.3)] w-full transition-all"
+                        required
+                    ></textarea>
+                    <button 
+                        type="submit" 
+                        id="submitBtn"
+                        class="bg-gradient-to-r from-[#ff4655] to-[#ff2b3d] hover:from-[#ff2b3d] hover:to-[#ff4655] text-white px-6 py-3 font-bold uppercase w-full md:w-auto rounded transition-all flex items-center justify-center gap-2 disabled:opacity-50 hover:shadow-[0_0_20px_rgba(255,70,85,0.5)]"
+                    >
+                        <span id="submitText">Gửi Đánh Giá</span>
+                        <i data-lucide="loader-2" class="w-5 h-5 animate-spin hidden" id="submitLoader"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Feedback List -->
+            <div id="feedbackLoading" class="text-center text-gray-400 py-10 flex flex-col items-center">
+                <i data-lucide="loader-2" class="w-8 h-8 animate-spin mb-2 text-[#ff4655]"></i>
+                Đang tải đánh giá...
+            </div>
+            
+            <div id="feedbackList" class="grid grid-cols-1 md:grid-cols-3 gap-8 hidden">
+                <!-- Feedbacks will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-effect border-t border-gray-800 py-12 px-4 relative z-10">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <span class="text-2xl font-bold tracking-tighter uppercase mb-4 block">Pitrelimex<span class="text-[#ff4655] neon-text">Boost</span></span>
+                <p class="text-gray-400 text-sm max-w-sm">Đơn vị cung cấp dịch vụ Valorant uy tín hàng đầu. Hình ảnh thuộc bản quyền của Riot Games.</p>
+                <div class="flex gap-4 mt-6">
+                    <a href="https://www.facebook.com/gia.bao.965506" target="_blank" class="bg-[#3b5998] p-2 rounded text-white hover:opacity-80 hover:scale-110 transition-all hover:shadow-[0_0_15px_rgba(59,89,152,0.5)]">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://m.me/gia.bao.965506" target="_blank" class="bg-[#0088cc] p-2 rounded text-white hover:opacity-80 hover:scale-110 transition-all hover:shadow-[0_0_15px_rgba(0,136,204,0.5)]">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase mb-4">Liên kết</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#home" class="hover:text-[#ff4655] transition-colors">Trang chủ</a></li>
+                    <li><a href="#calculator" class="hover:text-[#ff4655] transition-colors">Bảng giá</a></li>
+                    <li><a href="#reviews" class="hover:text-[#ff4655] transition-colors">Đánh giá</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase mb-4">Hỗ trợ</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li>
+                        <a href="https://www.facebook.com/gia.bao.965506" target="_blank" class="flex items-center gap-2 cursor-pointer hover:text-white transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i> Facebook Admin
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://m.me/gia.bao.965506" target="_blank" class="flex items-center gap-2 cursor-pointer hover:text-white transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Messenger
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-xs mt-12 border-t border-gray-700 pt-8">© 2024 PitrelimexBoost. All rights reserved.</div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="fixed bottom-0 w-full glass-effect border-t border-gray-700 p-3 flex md:hidden gap-2 z-50">
+        <a href="https://www.facebook.com/gia.bao.965506" target="_blank" class="flex-1 bg-gradient-to-r from-[#3b5998] to-[#2d4373] text-white py-2 font-bold uppercase rounded text-sm flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(59,89,152,0.3)]">
+            <i data-lucide="facebook" class="w-4 h-4"></i> Facebook
+        </a>
+        <a href="https://m.me/gia.bao.965506" target="_blank" class="flex-1 bg-gradient-to-r from-[#0084ff] to-[#0066cc] text-white py-2 font-bold uppercase rounded text-sm flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Messenger
+        </a>
+    </div>
+
+    <!-- Bottom Padding for Mobile -->
+    <div class="h-16 md:hidden"></div>
+
+    <script>
+        // ============== CONFIGURATION ==============
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwskIjCN77gKwIu-Ewgf-26MSlfSBMYAPLs6DLMkB8yKutahYtL13fQzanaImXji_Mt/exec";
+        
+        // Your Facebook Profile
+        const FACEBOOK_URL = "https://www.facebook.com/gia.bao.965506";
+        const MESSENGER_URL = "https://m.me/gia.bao.965506";
+        
+        // ============== RANK DATA ==============
+        const ranks = [
+            { id: 0, name: 'Sắt', pricePerDiv: 50000 },
+            { id: 1, name: 'Đồng', pricePerDiv: 70000 },
+            { id: 2, name: 'Bạc', pricePerDiv: 90000 },
+            { id: 3, name: 'Vàng', pricePerDiv: 120000 },
+            { id: 4, name: 'Bạch Kim', pricePerDiv: 180000 },
+            { id: 5, name: 'Kim Cương', pricePerDiv: 250000 },
+            { id: 6, name: 'Ascendant', pricePerDiv: 350000 },
+            { id: 7, name: 'Immortal', pricePerDiv: 600000 },
+            { id: 8, name: 'Radiant', pricePerDiv: 1500000 },
+        ];
+        
+        // Default feedbacks
+        const defaultFeedbacks = [
+            {
+                id: 'd1',
+                name: "Minh 'Sova' Tuấn",
+                rank: "Kim Cương 3",
+                content: "Shop làm ăn uy tín, giá rẻ mà tốc độ bàn thờ. Mới thuê sáng nay chiều đã xong rồi. +1 uy tín nhé ad.",
+                avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                id: 'd2',
+                name: "Hùng 'Jett' Lỳ",
+                rank: "Ascendant 1",
+                content: "Booster tay to thật sự, gánh team còng lưng. Leo từ Bạc lên Bạch Kim mượt mà. Acc vẫn an toàn.",
+                avatar: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                id: 'd3',
+                name: "Linh 'Phoenix' Ngọc",
+                rank: "Immortal 2",
+                content: "Đã dùng dịch vụ 3 lần, lần nào cũng hài lòng. Support nhiệt tình, giá cả hợp lý. Recommend mạnh!",
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            }
+        ];
+
+        let userFeedbacks = [];
+
+        // ============== STARS BACKGROUND ==============
+        function createStarsBackground() {
+            const container = document.getElementById('stars-bg');
+            let html = '';
+            
+            // Static stars
+            for (let i = 0; i < 100; i++) {
+                const size = Math.random() * 3 + 1;
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 3 + 2;
+                const opacity = Math.random() * 0.7 + 0.3;
+                
+                html += `<div class="absolute rounded-full bg-white animate-twinkle" style="width:${size}px;height:${size}px;top:${top}%;left:${left}%;animation-delay:${delay}s;animation-duration:${duration}s;opacity:${opacity}"></div>`;
+            }
+            
+            // Shooting stars
+            for (let i = 0; i < 5; i++) {
+                const top = Math.random() * 50;
+                const delay = i * 3 + Math.random() * 2;
+                
+                html += `
+                <div class="absolute animate-shooting-star" style="top:${top}%;left:-5%;animation-delay:${delay}s;animation-duration:2s">
+                    <div class="w-1 h-1 bg-white rounded-full relative">
+                        <div class="absolute top-0 right-0 h-[2px] bg-gradient-to-l from-transparent via-white/50 to-white" style="width:100px"></div>
+                    </div>
+                </div>`;
+            }
+            
+            // Nebula clouds
+            html += `
+            <div class="absolute top-0 left-0 w-full h-full">
+                <div class="absolute w-[600px] h-[600px] rounded-full opacity-10 animate-pulse-slow" style="background:radial-gradient(circle,rgba(255,70,85,0.3) 0%,transparent 70%);top:10%;left:20%;filter:blur(60px)"></div>
+                <div class="absolute w-[400px] h-[400px] rounded-full opacity-10 animate-pulse-slow" style="background:radial-gradient(circle,rgba(138,43,226,0.3) 0%,transparent 70%);top:50%;right:10%;filter:blur(50px);animation-delay:2s"></div>
+                <div class="absolute w-[500px] h-[500px] rounded-full opacity-10 animate-pulse-slow" style="background:radial-gradient(circle,rgba(0,191,255,0.2) 0%,transparent 70%);bottom:10%;left:30%;filter:blur(55px);animation-delay:4s"></div>
+            </div>`;
+            
+            // Floating particles
+            const colors = ['#ff4655', '#8b5cf6', '#00bfff'];
+            for (let i = 0; i < 20; i++) {
+                const size = Math.random() * 4 + 2;
+                const color = colors[i % 3];
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 10 + 15;
+                
+                html += `<div class="absolute rounded-full animate-float-particle" style="width:${size}px;height:${size}px;background:${color};top:${top}%;left:${left}%;animation-delay:${delay}s;animation-duration:${duration}s;opacity:0.6;filter:blur(1px)"></div>`;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        // ============== MENU FUNCTIONS ==============
+        let isMenuOpen = false;
+        
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (isMenuOpen) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // ============== CONTACT MODAL ==============
+        function toggleContactModal() {
+            const modal = document.getElementById('contact-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // ============== CALCULATOR FUNCTIONS ==============
+        function getAbsoluteScore(rankIndex, divIndex) {
+            if (rankIndex === 8) return 24;
+            return rankIndex * 3 + (divIndex - 1);
+        }
+
+        function calculateTotal() {
+            const currentRank = parseInt(document.getElementById('currentRank').value);
+            const currentDiv = parseInt(document.getElementById('currentDiv').value);
+            const desiredRank = parseInt(document.getElementById('desiredRank').value);
+            const desiredDiv = parseInt(document.getElementById('desiredDiv').value);
+            
+            const startScore = getAbsoluteScore(currentRank, currentDiv);
+            const endScore = getAbsoluteScore(desiredRank, desiredDiv);
+            
+            if (endScore <= startScore) return 0;
+            
+            let total = 0;
+            for (let i = startScore; i < endScore; i++) {
+                const rankIndex = Math.floor(i / 3);
+                if (rankIndex < 8) total += ranks[rankIndex].pricePerDiv;
+            }
+            return total;
+        }
+
+        function updateCalculator() {
+            const currentRank = parseInt(document.getElementById('currentRank').value);
+            const desiredRank = parseInt(document.getElementById('desiredRank').value);
+            
+            // Hide division select for Radiant
+            document.getElementById('currentDiv').style.display = currentRank === 8 ? 'none' : 'block';
+            document.getElementById('desiredDiv').style.display = desiredRank === 8 ? 'none' : 'block';
+            
+            const total = calculateTotal();
+            document.getElementById('totalPrice').textContent = total > 0 ? total.toLocaleString('vi-VN') + ' đ' : '0 đ';
+        }
+
+        // ============== FEEDBACK FUNCTIONS ==============
+        function renderFeedbacks(feedbacks) {
+            const container = document.getElementById('feedbackList');
+            const loading = document.getElementById('feedbackLoading');
+            
+            loading.classList.add('hidden');
+            container.classList.remove('hidden');
+            
+            const displayFeedbacks = feedbacks.length > 0 ? feedbacks : defaultFeedbacks;
+            
+            container.innerHTML = displayFeedbacks.map((item, index) => `
+                <div class="glass-effect p-6 rounded-lg relative border border-transparent hover:border-[#ff4655] transition-all card-hover" style="animation-delay:${index * 0.1}s">
+                    <svg class="w-10 h-10 text-[#ff4655]/20 absolute top-4 right-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                    <p class="text-gray-300 mb-6 italic min-h-[48px]">"${item.content}"</p>
+                    <div class="flex items-center gap-4 border-t border-gray-700 pt-4">
+                        <img src="${item.avatar}" alt="${item.name}" class="w-12 h-12 rounded-full object-cover border-2 border-[#ff4655] hover:scale-110 transition-transform" />
+                        <div>
+                            <h5 class="font-bold text-white text-sm uppercase">${item.name}</h5>
+                            <span class="text-[#ff4655] text-xs font-bold">${item.rank}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadFeedbacks() {
+            if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("example_placeholder")) {
+                fetch(GOOGLE_SCRIPT_URL)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (Array.isArray(data)) {
+                            userFeedbacks = data;
+                        }
+                        renderFeedbacks(userFeedbacks);
+                    })
+                    .catch(err => {
+                        console.error("Error loading feedbacks:", err);
+                        renderFeedbacks([]);
+                    });
+            } else {
+                renderFeedbacks([]);
+            }
+        }
+
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('feedbackName').value;
+            const rank = document.getElementById('feedbackRank').value;
+            const content = document.getElementById('feedbackContent').value;
+            
+            if (!name || !content) return;
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitLoader = document.getElementById('submitLoader');
+            
+            submitBtn.disabled = true;
+            submitText.textContent = 'Đang gửi...';
+            submitLoader.classList.remove('hidden');
+            
+            const feedbackData = { name, rank, content };
+            
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify(feedbackData)
+            })
+            .then(() => {
+                const newFeedback = {
+                    id: Date.now(),
+                    name: name,
+                    rank: rank,
+                    content: content,
+                    avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ff4655&color=fff`
+                };
+                
+                userFeedbacks = [newFeedback, ...userFeedbacks];
+                renderFeedbacks(userFeedbacks);
+                
+                // Reset form
+                document.getElementById('feedbackName').value = '';
+                document.getElementById('feedbackRank').value = 'Sắt';
+                document.getElementById('feedbackContent').value = '';
+                
+                submitBtn.disabled = false;
+                submitText.textContent = 'Gửi Đánh Giá';
+                submitLoader.classList.add('hidden');
+                
+                alert("Đã gửi thành công! Cảm ơn bạn đã đánh giá.");
+            })
+            .catch(err => {
+                console.error("Error submitting:", err);
+                submitBtn.disabled = false;
+                submitText.textContent = 'Gửi Đánh Giá';
+                submitLoader.classList.add('hidden');
+                alert("Có lỗi xảy ra. Vui lòng thử lại.");
+            });
+        }
+
+        // ============== SMOOTH SCROLL ==============
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ============== INITIALIZE ==============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create icons
+            lucide.createIcons();
+            
+            // Create stars background
+            createStarsBackground();
+            
+            // Initialize calculator
+            updateCalculator();
+            
+            // Load feedbacks
+            loadFeedbacks();
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('contact-modal');
+                if (!modal.classList.contains('hidden')) {
+                    toggleContactModal();
+                }
+            }
+        });
+
+        // Close modal on backdrop click
+        document.getElementById('contact-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleContactModal();
+            }
+        });
+    </script>
+</body>
+</html>
